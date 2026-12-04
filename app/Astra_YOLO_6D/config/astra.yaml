@@ -1,0 +1,16 @@
+color_device: /dev/video0
+color_fourcc: MJPG
+color_width: 640
+color_height: 480
+depth_width: 640
+depth_height: 480
+fps: 30
+warmup_frames: 30
+capture_frames: 300
+depth_timeout_ms: 2000
+depth_mirror: false
+enable_registration: true
+snapshot_output_dir: output/a4_snapshot
+snapshot_selection_frames: 30
+depth_preview_min_mm: 600
+depth_preview_max_mm: 2000

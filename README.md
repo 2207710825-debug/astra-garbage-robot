@@ -8,6 +8,11 @@
 
 - [完整方案](docs/PLAN.md)
 
+## 代码
+
+- [现有工程快照](app/Astra_YOLO_6D/README.md)
+- 模型权重和 `output/` 未上传；见 [模型说明](app/Astra_YOLO_6D/models/README.md)。
+
 ## 已确认的模式
 
 | 模式 | 说明 |

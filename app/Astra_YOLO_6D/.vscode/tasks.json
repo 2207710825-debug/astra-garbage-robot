@@ -1,0 +1,67 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Astra：启动在线 SLAM",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "-c",
+                "set -e\nmkdir -p output\nrun_dir=$(mktemp -d output/slam_walk_XXXXXX)\nprintf 'SLAM output: %s/map\\n' \"$run_dir\"\nexec \"$1\" scripts/rgbd_slam.py live \"$run_dir/sequence\" \"$run_dir/map\" --frames 0 --preview",
+                "--",
+                "${env:HOME}/miniconda3/envs/rknn25/bin/python"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Astra：打开浏览器预览",
+            "type": "process",
+            "command": "${env:HOME}/miniconda3/envs/rknn25/bin/python",
+            "args": ["scripts/slam_browser_preview.py"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Astra：官方 YOLO 实时检测",
+            "type": "process",
+            "command": "${env:HOME}/miniconda3/envs/rknn25/bin/python",
+            "args": ["scripts/slam_browser_preview.py", "--detect", "--port", "8766"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Astra：官方 YOLO11s 对照检测",
+            "type": "process",
+            "command": "${env:HOME}/miniconda3/envs/rknn25/bin/python",
+            "args": [
+                "scripts/slam_browser_preview.py", "--detect", "--port", "8767",
+                "--model", "models/yolo11s-seg.onnx"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Astra：垃圾识别与验收",
+            "type": "process",
+            "command": "${env:HOME}/miniconda3/envs/rknn25/bin/python",
+            "args": ["scripts/slam_browser_preview.py", "--litter", "--port", "8768"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

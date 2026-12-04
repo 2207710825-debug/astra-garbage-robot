@@ -1,0 +1,7 @@
+{
+  "z_min_mm": 600, "z_max_mm": 2000,
+  "mask_erode_px": 1, "neighbor_jump_mm": 25,
+  "min_points": 80, "voxel_mm": 4,
+  "icp_gate_mm": 15, "min_observed_overlap": 0.75, "max_rmse_mm": 5,
+  "templates": {}
+}

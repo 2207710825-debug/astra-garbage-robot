@@ -407,7 +407,9 @@ yolo export model=runs/segment/train/weights/best.pt format=onnx \
 
 ### 现有工程
 
-- 路径：`~/Cppdemo/Astra_YOLO_6D`
+- 原始开发路径：`~/Cppdemo/Astra_YOLO_6D`
+- 仓库内快照：`app/Astra_YOLO_6D`
+- 未包含：`models/*.pt`、`models/*.onnx`、`output/`、`build/`、`__pycache__/`
 - 采集/标定：`scripts/capture_checked.py`、`calibrate_rgb.py`
 - SLAM：`scripts/rgbd_slam.py`、`slam_core.py`
 - 分割/几何：`scripts/run_scene.py`、`apps/geometry.cpp`
