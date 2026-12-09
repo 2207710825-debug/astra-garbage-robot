@@ -1,0 +1,10 @@
+camera:
+  # Placeholder values only. Replace them with the calibrated camera intrinsics.
+  fx: 600.0
+  fy: 600.0
+  cx: 320.0
+  cy: 240.0
+  # Common uint16 depth images store millimetres, hence 0.001 m/unit.
+  depth_scale: 0.001
+  min_depth_m: 0.1
+  max_depth_m: 5.0

@@ -1,0 +1,8 @@
+# Versions verified in WSL Ubuntu 24.04 with the RTX 5060 Laptop GPU.
+numpy==1.26.4
+opencv-python==4.10.0.84
+setuptools==79.0.1
+cffi==2.1.1
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.230
