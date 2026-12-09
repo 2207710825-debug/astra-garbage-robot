@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clean-robot-core"
+version = "0.1.0"
+description = "Simulation-first perception core for a restaurant cleaning robot"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2",
+    "opencv-python>=4.8,<4.11",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+model = ["ultralytics==8.4.230"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+clean-robot-validate-image = "clean_robot.validate_image:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

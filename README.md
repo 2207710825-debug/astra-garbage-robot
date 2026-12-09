@@ -10,8 +10,18 @@
 
 ## 代码
 
-- [现有工程快照](app/Astra_YOLO_6D/README.md)
+- [Astra Pro 真实相机与 RGB-D 实验](app/Astra_YOLO_6D/README.md)
+- [ROS 2 餐厅清洁机器人仿真与训练](app/clean_robot_ros2/README.md)
 - 模型权重和 `output/` 未上传；见 [模型说明](app/Astra_YOLO_6D/models/README.md)。
+
+## 子项目分工
+
+| 子项目 | 当前职责 |
+|---|---|
+| `app/Astra_YOLO_6D` | Astra Pro、OpenNI2、RGB-D 采集、标定、点云与相机侧 SLAM 实验 |
+| `app/clean_robot_ros2` | ROS 2 Jazzy、Gazebo 餐厅仿真、SLAM Toolbox、Nav2、YOLO-Seg 训练与目标接近闭环 |
+
+两者通过标准 RGB-D 主题衔接。后续真实相机接入时，由 Astra 工程提供彩色图、对齐深度图和相机内参，替换 ROS 2 仿真相机输入。
 
 ## 已确认的模式
 
@@ -27,8 +37,8 @@
 ## 当前状态
 
 - 方案版本：v0.1
-- 日期：2026-12-04
-- 状态：方案已整理；软件实现待开始
+- 日期：2026-12-09
+- 状态：Astra 相机实验和 ROS 2 仿真闭环已有独立实现；真实相机到 ROS 2、真实底盘联调待完成
 - 训练模型：1 个（YOLO11s-seg，10 类基线）
 - 额外预训练组件：MediaPipe Hands、可选 SAM/MobileSAM
 - 机械臂/清扫机构/腕部相机：本阶段不做
