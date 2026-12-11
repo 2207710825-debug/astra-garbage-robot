@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f4f8">
+    <title>Astra Home · 扫地机器人</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="app-nav" aria-label="主导航">
+            <a class="logo" href="/" aria-label="Astra Home 首页">
+                <span class="logo-orbit"><i></i></span>
+                <strong>ASTRA</strong>
+            </a>
+
+            <nav>
+                <button class="nav-item is-active" type="button" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>
+                    <span>首页</span>
+                </button>
+                <button class="nav-item" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 5-3 6 3 5-3v15l-5 3-6-3-5 3Zm5-3v15m6-12v15"/></svg>
+                    <span>地图</span>
+                </button>
+                <button class="nav-item" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm3 8h3v3H8Z"/></svg>
+                    <span>计划</span>
+                </button>
+                <button class="nav-item" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7-3.5 2-1-2-3-2 .5-1.5-1L15 5h-6l-.5 2.5-1.5 1L5 8l-2 3 2 1v2l-2 1 2 3 2-.5 1.5 1L9 21h6l.5-2.5 1.5-1 2 .5 2-3-2-1Z"/></svg>
+                    <span>设置</span>
+                </button>
+            </nav>
+
+            <button class="profile" type="button" aria-label="家庭账户">
+                <span>家</span>
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <p class="greeting" id="greeting">早上好</p>
+                    <h1>家里的清洁，交给小星</h1>
+                </div>
+                <div class="header-actions">
+                    <span class="demo-badge">演示模式</span>
+                    <button class="icon-button" id="locate-button" type="button" aria-label="定位机器人">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5 7-12a7 7 0 1 0-14 0c0 7 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+                    </button>
+                    <span class="online-chip" id="online-chip"><i></i><span>机器人在线</span></span>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <section class="map-card" aria-labelledby="map-title">
+                    <div class="card-heading">
+                        <div>
+                            <p class="section-label" id="view-label">家庭地图</p>
+                            <h2 id="map-title">一楼</h2>
+                        </div>
+                        <div class="map-tools">
+                            <div class="view-switch" role="tablist" aria-label="主视图">
+                                <button class="view-tab is-active" id="map-view-button" type="button" role="tab" aria-selected="true">地图</button>
+                                <button class="view-tab" id="camera-view-button" type="button" role="tab" aria-selected="false">摄像头</button>
+                            </div>
+                            <button class="tool-button map-only is-active" type="button">2D</button>
+                            <button class="tool-button map-only" id="select-all" type="button">全屋</button>
+                            <button class="tool-button map-only icon-only" type="button" aria-label="居中地图">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="map-stage" id="map-stage" data-status="docked">
+                        <svg class="floor-map" viewBox="0 0 820 520" role="img" aria-label="家庭房间地图，可点击选择清扫区域">
+                            <defs>
+                                <filter id="room-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                                    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1c2840" flood-opacity=".08"/>
+                                </filter>
+                                <pattern id="rug" width="12" height="12" patternUnits="userSpaceOnUse">
+                                    <path d="M0 12 12 0M-3 3 3-3M9 15l6-6" stroke="#9aa8c6" stroke-width="1" opacity=".24"/>
+                                </pattern>
+                            </defs>
+
+                            <g class="map-room is-selected" data-room="living_room" tabindex="0" role="button" aria-label="选择客厅">
+                                <path class="room-shape room-living" d="M80 72h400v264H314v116H80Z"/>
+                                <text x="154" y="118" class="room-name">客厅</text>
+                                <text x="154" y="141" class="room-area">28.4 m²</text>
+                                <rect x="155" y="185" width="190" height="90" rx="13" class="furniture sofa"/>
+                                <rect x="203" y="298" width="118" height="70" rx="10" fill="url(#rug)" stroke="#aeb9cf" stroke-dasharray="4 5"/>
+                                <rect x="231" y="318" width="62" height="32" rx="15" class="furniture table"/>
+                            </g>
+
+                            <g class="map-room is-selected" data-room="dining_room" tabindex="0" role="button" aria-label="选择餐厅">
+                                <path class="room-shape room-dining" d="M480 72h260v196H480Z"/>
+                                <text x="524" y="118" class="room-name">餐厅</text>
+                                <text x="524" y="141" class="room-area">12.6 m²</text>
+                                <rect x="540" y="171" width="126" height="58" rx="28" class="furniture table"/>
+                                <circle cx="557" cy="163" r="8" class="furniture chair"/>
+                                <circle cx="649" cy="163" r="8" class="furniture chair"/>
+                                <circle cx="557" cy="237" r="8" class="furniture chair"/>
+                                <circle cx="649" cy="237" r="8" class="furniture chair"/>
+                            </g>
+
+                            <g class="map-room is-selected" data-room="kitchen" tabindex="0" role="button" aria-label="选择厨房">
+                                <path class="room-shape room-kitchen" d="M480 268h260v184H560V336h-80Z"/>
+                                <text x="592" y="302" class="room-name">厨房</text>
+                                <text x="592" y="325" class="room-area">9.8 m²</text>
+                                <path d="M704 292h-82v26h56v93h26Z" class="furniture counter"/>
+                            </g>
+
+                            <g class="map-room is-selected" data-room="bedroom" tabindex="0" role="button" aria-label="选择卧室">
+                                <path class="room-shape room-bedroom" d="M314 336h246v116H314Z"/>
+                                <text x="350" y="377" class="room-name">卧室</text>
+                                <text x="350" y="400" class="room-area">15.2 m²</text>
+                                <rect x="458" y="358" width="78" height="69" rx="7" class="furniture bed"/>
+                                <line x1="458" y1="382" x2="536" y2="382" class="bed-line"/>
+                            </g>
+
+                            <path class="cleaning-route" d="M118 414C126 344 196 405 251 380S385 318 426 275s103-29 159-7 103-9 112-70"/>
+
+                            <g id="dock-marker" transform="translate(104 407)" aria-label="充电座">
+                                <rect x="-17" y="-9" width="34" height="18" rx="6"/>
+                                <path d="M-9-9v-8M9-9v-8"/>
+                            </g>
+
+                            <g id="robot-marker" transform="translate(130 402)" aria-label="扫地机器人位置">
+                                <circle r="27" class="robot-shadow"/>
+                                <circle r="23" class="robot-body"/>
+                                <circle r="8" class="robot-lidar"/>
+                                <path d="M-10 11h20" class="robot-face"/>
+                                <circle cx="-7" cy="3" r="2" class="robot-eye"/>
+                                <circle cx="7" cy="3" r="2" class="robot-eye"/>
+                                <circle r="34" class="robot-pulse"/>
+                            </g>
+
+                            <g class="waste-marker" transform="translate(390 197)"><circle r="9"/><path d="m-3 1 2-4 4 1 1 4-3 3Z"/></g>
+                            <g class="waste-marker" transform="translate(596 379)"><circle r="9"/><path d="m-3 1 2-4 4 1 1 4-3 3Z"/></g>
+                        </svg>
+
+                        <div class="map-legend">
+                            <span><i class="legend-robot"></i>机器人</span>
+                            <span><i class="legend-route"></i>清扫轨迹</span>
+                            <span><i class="legend-waste"></i>识别垃圾</span>
+                        </div>
+                    </div>
+
+                    <div class="camera-stage" id="camera-stage" data-mode="light_garbage" hidden>
+                        <video id="live-camera" autoplay muted playsinline aria-label="机器人摄像头实时画面"></video>
+
+                        <div class="camera-empty" id="camera-empty">
+                            <span class="camera-lens" aria-hidden="true"><i></i></span>
+                            <strong>打开摄像头查看实时画面</strong>
+                            <p>画面仅保留在当前浏览器中，不会自动保存。</p>
+                            <button id="open-camera" type="button">打开摄像头</button>
+                        </div>
+
+                        <div class="camera-toolbar">
+                            <span class="camera-live-state" id="camera-live-state"><i></i><b>摄像头未开启</b></span>
+                            <span class="effect-badge">演示叠加 · <b id="camera-mode-label">轻度垃圾清扫</b></span>
+                        </div>
+
+                        <div class="camera-device-controls">
+                            <select id="camera-device" aria-label="选择摄像头" disabled>
+                                <option value="">默认摄像头</option>
+                            </select>
+                            <button id="close-camera" type="button" hidden>关闭摄像头</button>
+                        </div>
+
+                        <div class="camera-effect-layer" aria-hidden="true">
+                            <div class="mapping-effect mode-effect">
+                                <span class="feature-point p1"></span><span class="feature-point p2"></span><span class="feature-point p3"></span><span class="feature-point p4"></span>
+                                <div class="mapping-axis"><i></i><b>X</b><em>Y</em></div>
+                                <div class="effect-label">SLAM 特征点 · 定位稳定</div>
+                            </div>
+
+                            <div class="garbage-effect mode-effect">
+                                <div class="detect-box debris-one"><span>纸屑 92%</span></div>
+                                <div class="detect-box debris-two"><span>塑料包装 86%</span></div>
+                                <div class="effect-label">发现 2 个可清扫目标</div>
+                            </div>
+
+                            <div class="area-effect mode-effect">
+                                <div class="area-boundary"><span>选定清扫区域</span><i></i><i></i><i></i><i></i></div>
+                                <div class="coverage-lines"></div>
+                                <div class="effect-label">区域覆盖率 68%</div>
+                            </div>
+
+                            <div class="tidy-effect mode-effect">
+                                <div class="pickup-box"><span>待收纳物品</span><i>抓取点</i></div>
+                                <div class="tidy-destination"><span>收纳区</span></div>
+                                <svg class="tidy-arrow" viewBox="0 0 220 100"><path d="M15 78C70 12 140 92 203 24"/><path d="m191 20 14 3-8 12"/></svg>
+                                <div class="effect-label">目标与收纳位置已匹配</div>
+                            </div>
+
+                            <div class="pet-effect mode-effect">
+                                <div class="pet-track-box">
+                                    <span>PET-01 · 94%</span>
+                                    <i class="pet-center"></i>
+                                </div>
+                                <svg class="pet-trail" viewBox="0 0 360 180"><path d="M18 144C66 118 82 156 128 116s76-12 102-55 63-15 112-44"/></svg>
+                                <div class="pet-distance"><strong>1.8 m</strong><span>安全跟随距离</span></div>
+                                <div class="effect-label">宠物追踪中 · Track ID 01</div>
+                            </div>
+                        </div>
+
+                        <div class="camera-footer">
+                            <span>隐私模式：仅本地预览</span>
+                            <strong id="camera-effect-caption">垃圾检测演示</strong>
+                        </div>
+                    </div>
+
+                    <div class="room-picker map-only" id="room-picker" aria-label="选择清扫房间">
+                        <button class="room-chip is-selected" data-room="living_room" type="button"><i></i>客厅</button>
+                        <button class="room-chip is-selected" data-room="dining_room" type="button"><i></i>餐厅</button>
+                        <button class="room-chip is-selected" data-room="kitchen" type="button"><i></i>厨房</button>
+                        <button class="room-chip is-selected" data-room="bedroom" type="button"><i></i>卧室</button>
+                    </div>
+                </section>
+
+                <aside class="control-column" aria-label="机器人控制">
+                    <section class="robot-card">
+                        <div class="robot-summary">
+                            <div class="robot-avatar" aria-hidden="true"><i></i><span></span></div>
+                            <div>
+                                <div class="robot-name-row">
+                                    <h2>小星</h2>
+                                    <span id="robot-status">充电中</span>
+                                </div>
+                                <p id="task-description">已在充电座，随时可以开始</p>
+                            </div>
+                        </div>
+
+                        <div class="battery-row">
+                            <span class="battery-icon" aria-hidden="true"><i id="battery-fill"></i></span>
+                            <strong id="battery-value">86%</strong>
+                            <span>预计可清扫 82 分钟</span>
+                        </div>
+
+                        <div class="primary-controls">
+                            <button class="start-button" id="primary-action" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path id="primary-icon" d="m9 6 9 6-9 6Z"/></svg>
+                                <span id="primary-label">开始清扫</span>
+                            </button>
+                            <button class="dock-button" id="dock-button" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20v-7a5 5 0 0 1 10 0v7M9 15h6"/></svg>
+                                回充
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="setting-card">
+                        <div class="setting-heading">
+                            <h3>工作模式</h3>
+                            <span id="work-mode-summary">轻度垃圾清扫</span>
+                        </div>
+                        <div class="work-mode-grid">
+                            <button class="work-mode-option" data-work-mode="mapping" type="button" aria-pressed="false">
+                                <svg class="work-mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20Z"/>
+                                    <path d="M9 4v13.5M15 6.5V20"/>
+                                </svg>
+                                <span class="work-mode-name">建图 / 遥控</span>
+                                <small>手动建图与定位</small>
+                            </button>
+                            <button class="work-mode-option is-active" data-work-mode="light_garbage" type="button" aria-pressed="true">
+                                <svg class="work-mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M9 4h6l1 3H8Z"/>
+                                    <path d="M6 7h12l-1 13H7Z"/>
+                                    <path d="M10 11v5M14 11v5"/>
+                                </svg>
+                                <span class="work-mode-name">轻度垃圾清扫</span>
+                                <small>识别垃圾并靠近</small>
+                            </button>
+                            <button class="work-mode-option" data-work-mode="area_clean" type="button" aria-pressed="false">
+                                <svg class="work-mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+                                    <path d="M8 12h8"/>
+                                </svg>
+                                <span class="work-mode-name">区域清扫</span>
+                                <small>手势或房间覆盖</small>
+                            </button>
+                            <button class="work-mode-option" data-work-mode="tidy" type="button" aria-pressed="false">
+                                <svg class="work-mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 8 12 4l8 4-8 4Z"/>
+                                    <path d="M4 8v8l8 4 8-4V8"/>
+                                    <path d="m8 12 2 2 4-4"/>
+                                </svg>
+                                <span class="work-mode-name">收纳整理</span>
+                                <small>待确认物品整理</small>
+                            </button>
+                            <button class="work-mode-option pet-mode" data-work-mode="pet_tracking" type="button" aria-pressed="false">
+                                <svg class="work-mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M8.5 11.5C6.2 10.4 4 12.1 4 14.6 4 18 7.5 20 12 20s8-2 8-5.4c0-2.5-2.2-4.2-4.5-3.1"/>
+                                    <circle cx="8" cy="7" r="2"/><circle cx="16" cy="7" r="2"/>
+                                    <circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="13" r="3"/>
+                                </svg>
+                                <span class="work-mode-name">宠物追踪</span>
+                                <small>识别宠物并保持安全距离</small>
+                            </button>
+                        </div>
+
+                        <div class="setting-heading mode-heading">
+                            <h3>清扫方式</h3>
+                            <span id="mode-summary">智能清扫</span>
+                        </div>
+                        <div class="mode-grid">
+                            <button class="mode-option is-active" data-mode="smart" type="button"><i class="mode-spark"></i><span>智能</span></button>
+                            <button class="mode-option" data-mode="vacuum" type="button"><i class="mode-fan"></i><span>吸尘</span></button>
+                            <button class="mode-option" data-mode="edge" type="button"><i class="mode-edge"></i><span>沿边</span></button>
+                            <button class="mode-option" data-mode="spot" type="button"><i class="mode-target"></i><span>重点</span></button>
+                        </div>
+
+                        <div class="setting-heading suction-heading">
+                            <h3>吸力</h3>
+                            <span id="suction-summary">标准</span>
+                        </div>
+                        <div class="suction-control" role="group" aria-label="选择吸力">
+                            <button data-suction="quiet" type="button">安静</button>
+                            <button class="is-active" data-suction="standard" type="button">标准</button>
+                            <button data-suction="strong" type="button">强力</button>
+                            <button data-suction="max" type="button">超强</button>
+                        </div>
+                    </section>
+
+                    <section class="device-note">
+                        <div><i class="pet-dot"></i><span>宠物避障</span><strong>已开启</strong></div>
+                        <div><i class="bin-dot"></i><span>尘盒空间</span><strong id="dust-bin-value">充足</strong></div>
+                    </section>
+                </aside>
+            </div>
+
+            <section class="insights-row" aria-label="今日清扫数据">
+                <article class="insight-card highlight-card">
+                    <div><p>今日清扫</p><strong><span id="today-area">36.8</span> <small>m²</small></strong></div>
+                    <div class="mini-route" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="insight-card"><p>清扫时长</p><strong><span id="today-duration">42</span> <small>分钟</small></strong><span>比昨天少 8 分钟</span></article>
+                <article class="insight-card"><p>已清理垃圾</p><strong><span id="waste-cleaned">18</span> <small>件</small></strong><span>包装、纸屑与颗粒物</span></article>
+                <article class="insight-card schedule-card"><div><p>下次计划</p><strong>明天 09:30</strong><span>客厅 · 餐厅 · 厨房</span></div><button type="button">管理计划</button></article>
+            </section>
+        </main>
+
+        <nav class="mobile-nav" aria-label="移动端导航">
+            <button class="is-active" type="button"><span>⌂</span>首页</button>
+            <button type="button"><span>◇</span>地图</button>
+            <button type="button"><span>◷</span>计划</button>
+            <button type="button"><span>⚙</span>设置</button>
+        </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
